@@ -47,7 +47,7 @@ class _DashboardPageState extends State<DashboardPage> {
               ),
             ),
           ),
-          
+
           // Outer padding for TV safe areas
           SafeArea(
             child: BlocProvider<DashboardCubit>.value(
@@ -56,20 +56,25 @@ class _DashboardPageState extends State<DashboardPage> {
                 builder: (context, state) {
                   if (state is DashboardLoading) {
                     return const Center(
-                      child: CircularProgressIndicator(
-                        color: AppColors.accent,
-                      ),
+                      child: CircularProgressIndicator(color: AppColors.accent),
                     );
                   } else if (state is DashboardError) {
                     return Center(
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          const Icon(Icons.error_outline, color: AppColors.error, size: 64),
+                          const Icon(
+                            Icons.error_outline,
+                            color: AppColors.error,
+                            size: 64,
+                          ),
                           const SizedBox(height: 16),
                           Text(
                             "Error: ${state.message}",
-                            style: const TextStyle(color: Colors.white, fontSize: 16),
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 16,
+                            ),
                           ),
                           const SizedBox(height: 24),
                           ElevatedButton(
@@ -82,7 +87,10 @@ class _DashboardPageState extends State<DashboardPage> {
                   } else if (state is DashboardLoaded) {
                     final content = state.content;
                     return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16.0),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 24.0,
+                        vertical: 16.0,
+                      ),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
@@ -96,9 +104,15 @@ class _DashboardPageState extends State<DashboardPage> {
                                   Container(
                                     padding: const EdgeInsets.all(8),
                                     decoration: BoxDecoration(
-                                      color: AppColors.primary.withValues(alpha: 0.2),
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.2,
+                                      ),
                                       borderRadius: BorderRadius.circular(10),
-                                      border: Border.all(color: AppColors.primary.withValues(alpha: 0.3)),
+                                      border: Border.all(
+                                        color: AppColors.primary.withValues(
+                                          alpha: 0.3,
+                                        ),
+                                      ),
                                     ),
                                     child: const Icon(
                                       Icons.connected_tv,
@@ -108,10 +122,11 @@ class _DashboardPageState extends State<DashboardPage> {
                                   ),
                                   const SizedBox(width: 12),
                                   const Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Text(
-                                        "NEXUS TV",
+                                        "SMART DASHBOARD",
                                         style: TextStyle(
                                           fontSize: 18,
                                           fontWeight: FontWeight.bold,
@@ -119,41 +134,43 @@ class _DashboardPageState extends State<DashboardPage> {
                                           letterSpacing: 1.0,
                                         ),
                                       ),
-                                      Text(
-                                        "SMART DASHBOARD",
-                                        style: TextStyle(
-                                          fontSize: 9,
-                                          fontWeight: FontWeight.w500,
-                                          color: AppColors.textSecondaryDark,
-                                          letterSpacing: 0.5,
-                                        ),
-                                      ),
                                     ],
                                   ),
                                 ],
                               ),
-                              
+
                               // Right Actions: Live location, Refresh and Logout
                               Row(
                                 children: [
                                   // Location Widget
-                                  LocationWidget(locationText: state.locationText),
+                                  LocationWidget(
+                                    locationText: state.locationText,
+                                  ),
                                   const SizedBox(width: 12),
-                                  
+
                                   // Refresh Button
                                   IconButton(
-                                    onPressed: () => _dashboardCubit.loadDashboard(),
-                                    icon: const Icon(Icons.refresh, color: AppColors.textSecondaryDark),
+                                    onPressed: () =>
+                                        _dashboardCubit.loadDashboard(),
+                                    icon: const Icon(
+                                      Icons.refresh,
+                                      color: AppColors.textSecondaryDark,
+                                    ),
                                     tooltip: "Refresh Data",
                                   ),
-                                  
+
                                   // Logout Button
                                   IconButton(
                                     onPressed: () {
                                       context.read<AuthCubit>().logout();
-                                      Navigator.of(context).pushReplacementNamed('/login');
+                                      Navigator.of(
+                                        context,
+                                      ).pushReplacementNamed('/login');
                                     },
-                                    icon: const Icon(Icons.logout_rounded, color: AppColors.error),
+                                    icon: const Icon(
+                                      Icons.logout_rounded,
+                                      color: AppColors.error,
+                                    ),
                                     tooltip: "Logout",
                                   ),
                                 ],
@@ -161,7 +178,7 @@ class _DashboardPageState extends State<DashboardPage> {
                             ],
                           ),
                           const SizedBox(height: 16),
-                          
+
                           // Split Media Panel (Video Left, Image Slides Right)
                           Expanded(
                             child: Row(
@@ -171,37 +188,42 @@ class _DashboardPageState extends State<DashboardPage> {
                                 Expanded(
                                   flex: 5,
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.stretch,
                                     children: [
                                       Expanded(
-                                        child: VideoPlayerWidget(videoId: content.videoId),
+                                        child: VideoPlayerWidget(
+                                          videoId: content.videoId,
+                                        ),
                                       ),
                                     ],
                                   ),
                                 ),
                                 const SizedBox(width: 20),
-                                
+
                                 // Right Area: Image Slide/List Card
                                 Expanded(
                                   flex: 3,
                                   child: GlassContainer(
                                     padding: const EdgeInsets.all(16.0),
                                     borderColor: AppColors.glassBorder,
-                                    child: ImageSliderWidget(imageUrls: content.images),
+                                    child: ImageSliderWidget(
+                                      imageUrls: content.images,
+                                    ),
                                   ),
                                 ),
                               ],
                             ),
                           ),
                           const SizedBox(height: 16),
-                          
+
                           // Bottom Ticker Ad Widget
                           AdTickerWidget(ads: content.ads),
                         ],
                       ),
                     );
                   }
-                  
+
                   return const SizedBox.shrink();
                 },
               ),

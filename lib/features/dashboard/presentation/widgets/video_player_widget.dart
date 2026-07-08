@@ -1,14 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:youtube_player_iframe/youtube_player_iframe.dart';
+import 'package:youtube_player_flutter/youtube_player_flutter.dart';
 import '../../../../common/app_colors.dart';
 
 class VideoPlayerWidget extends StatefulWidget {
   final String videoId;
 
-  const VideoPlayerWidget({
-    super.key,
-    required this.videoId,
-  });
+  const VideoPlayerWidget({super.key, required this.videoId});
 
   @override
   State<VideoPlayerWidget> createState() => _VideoPlayerWidgetState();
@@ -21,8 +18,12 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
   void initState() {
     super.initState();
     _controller = YoutubePlayerController.fromVideoId(
-      videoId: widget.videoId,
-      autoPlay: true,
+      videoId:
+          YoutubePlayerController.convertUrlToId(
+            "https://youtu.be/6D-yoQNNskQ?si=SOrdeLBlfe9-9l_D",
+          ) ??
+          "",
+      autoPlay: false,
       params: const YoutubePlayerParams(
         showControls: true,
         showFullscreenButton: true,
@@ -66,6 +67,7 @@ class _VideoPlayerWidgetState extends State<VideoPlayerWidget> {
       child: YoutubePlayer(
         controller: _controller,
         aspectRatio: 16 / 9,
+        autoFullScreen: false,
       ),
     );
   }

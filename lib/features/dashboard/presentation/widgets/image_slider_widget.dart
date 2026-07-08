@@ -6,10 +6,7 @@ import '../../../../core/components/glass_container.dart';
 class ImageSliderWidget extends StatefulWidget {
   final List<String> imageUrls;
 
-  const ImageSliderWidget({
-    super.key,
-    required this.imageUrls,
-  });
+  const ImageSliderWidget({super.key, required this.imageUrls});
 
   @override
   State<ImageSliderWidget> createState() => _ImageSliderWidgetState();
@@ -65,6 +62,7 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
           child: Stack(
             children: [
               PageView.builder(
+                allowImplicitScrolling: true,
                 controller: _pageController,
                 onPageChanged: (pageIndex) {
                   setState(() {
@@ -83,7 +81,11 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
                         errorBuilder: (context, error, stackTrace) {
                           return Container(
                             color: AppColors.cardDark,
-                            child: const Icon(Icons.broken_image, color: Colors.white, size: 48),
+                            child: const Icon(
+                              Icons.broken_image,
+                              color: Colors.white,
+                              size: 48,
+                            ),
                           );
                         },
                       ),
@@ -91,13 +93,16 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
                   );
                 },
               ),
-              
+
               // Slide indicator dots overlay
               Positioned(
                 bottom: 16,
                 right: 16,
                 child: GlassContainer(
-                  padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 6,
+                  ),
                   borderRadius: 20,
                   child: Row(
                     mainAxisSize: MainAxisSize.min,
@@ -122,7 +127,7 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
           ),
         ),
         const SizedBox(height: 12),
-        
+
         // Horizontal list scroll showing thumbnails for direct selection
         Expanded(
           flex: 1,
@@ -148,7 +153,9 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(8),
                     border: Border.all(
-                      color: isSelected ? AppColors.accentLight : Colors.transparent,
+                      color: isSelected
+                          ? AppColors.accentLight
+                          : Colors.transparent,
                       width: 2.0,
                     ),
                     boxShadow: isSelected
@@ -168,7 +175,10 @@ class _ImageSliderWidgetState extends State<ImageSliderWidget> {
                       fit: BoxFit.cover,
                       errorBuilder: (context, error, stackTrace) => Container(
                         color: AppColors.cardDark,
-                        child: const Icon(Icons.broken_image_outlined, size: 24),
+                        child: const Icon(
+                          Icons.broken_image_outlined,
+                          size: 24,
+                        ),
                       ),
                     ),
                   ),

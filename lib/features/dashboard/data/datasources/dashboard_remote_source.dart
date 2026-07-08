@@ -8,7 +8,8 @@ abstract class DashboardRemoteSource {
 class DashboardRemoteSourceImpl implements DashboardRemoteSource {
   final FirebaseFirestore? _firestore;
 
-  DashboardRemoteSourceImpl({FirebaseFirestore? firestore}) : _firestore = firestore;
+  DashboardRemoteSourceImpl({FirebaseFirestore? firestore})
+    : _firestore = firestore;
 
   FirebaseFirestore get firestore {
     if (_firestore != null) return _firestore;
@@ -18,7 +19,8 @@ class DashboardRemoteSourceImpl implements DashboardRemoteSource {
   bool get _isFirebaseConfigured {
     try {
       final app = firestore.app;
-      return app.options.apiKey.isNotEmpty && app.options.apiKey != 'mock-api-key';
+      return app.options.apiKey.isNotEmpty &&
+          app.options.apiKey != 'mock-api-key';
     } catch (_) {
       return false;
     }
@@ -28,7 +30,10 @@ class DashboardRemoteSourceImpl implements DashboardRemoteSource {
   Future<MediaContentModel> getMediaContent() async {
     if (_isFirebaseConfigured) {
       try {
-        final doc = await firestore.collection('dashboard_config').doc('main').get();
+        final doc = await firestore
+            .collection('dashboard_config')
+            .doc('main')
+            .get();
         if (doc.exists && doc.data() != null) {
           final data = doc.data()!;
           return MediaContentModel.fromJson(data);
@@ -39,7 +44,9 @@ class DashboardRemoteSourceImpl implements DashboardRemoteSource {
     }
 
     // Default High-Fidelity Mock Data (Runs out of the box immediately!)
-    await Future.delayed(const Duration(milliseconds: 1000)); // Simulate loading
+    await Future.delayed(
+      const Duration(milliseconds: 1000),
+    ); // Simulate loading
     return const MediaContentModel(
       videoId: 'ScMzIvxBSi4', // A high-quality 4K nature cinematic stream
       images: [
@@ -55,7 +62,7 @@ class DashboardRemoteSourceImpl implements DashboardRemoteSource {
         '📈 MARKET BULLETIN: Technical updates and platform upgrades scheduled for Sunday, July 5th between 02:00 and 04:00 UTC.',
         '✨ NEW ARRIVALS: Exploring cinematic travel vlogs in 4K resolution. Tune in every Friday night for premium features.',
       ],
-      locationName: 'Silicon Valley, California',
+      locationName: 'Kochi, Kerala',
     );
   }
 }
